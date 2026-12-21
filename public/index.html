@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معمل القواعد - Eng. Amer Karim</title>
+<meta name="description" content="أدوات قواعد لتالتة ثانوي: الميزان الصرفي، العدد والمعدود، تصريف الأفعال الإنجليزية، المقارنة والتفضيل وa/an - بخطوات ولينك ثابت لكل مسألة.">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amer Karim Ahmed Hamdy",
+  "alternateName": "Eng. Amer Karim",
+  "jobTitle": "Engineering student",
+  "knowsAbout": ["Arabic grammar", "English grammar", "Morphology"],
+  "nationality": "EG"
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><b>Eng. Amer Karim</b><span>معمل القواعد · ثانوية عامة</span></div>
+    </div>
+    <nav><a href="/">المعمل</a><a href="/archive">الأرشيف</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>معمل القواعد</h1>
+  <p class="sub">أدوات القواعد بخطواتها: الميزان الصرفي والعدد والمعدود في العربي، وتصريف الأفعال والمقارنة وa/an في الإنجليزي. كل نتيجة بتتحفظ بلينك ثابت.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs" id="tabs">
+    <button type="button" data-tab="sarf" class="on">الميزان الصرفي</button>
+    <button type="button" data-tab="adad">العدد والمعدود</button>
+    <button type="button" data-tab="verb">تصريف الأفعال</button>
+    <button type="button" data-tab="adj">المقارنة و a/an</button>
+  </div>
+
+  <section class="card" id="panel-sarf">
+    <div class="row">
+      <div><label for="sa-word">الكلمة</label><input id="sa-word" type="text" placeholder="استخرج"></div>
+      <div><label for="sa-root">الجذر الثلاثي</label><input id="sa-root" type="text" placeholder="خرج"></div>
+    </div>
+    <p class="hint">بندوّر على حروف الجذر جوه الكلمة بالترتيب، وبنحط مكانهم ف ع ل.</p>
+    <div class="row"><button class="go" id="sa-go">احسب</button></div>
+  </section>
+
+  <section class="card" id="panel-adad" style="display:none">
+    <div class="row">
+      <div><label for="ad-n">العدد</label><input id="ad-n" type="text" placeholder="5"></div>
+      <div>
+        <label for="ad-gender">جنس المعدود</label>
+        <select id="ad-gender"><option value="مذكر">مذكر</option><option value="مؤنث">مؤنث</option></select>
+      </div>
+      <div><label for="ad-m">المعدود مفرد</label><input id="ad-m" type="text" placeholder="كتاب"></div>
+      <div><label for="ad-mt">المثنى</label><input id="ad-mt" type="text" placeholder="كتابان"></div>
+      <div><label for="ad-j">الجمع</label><input id="ad-j" type="text" placeholder="كتب"></div>
+    </div>
+    <p class="hint">المثنى والجمع مطلوبين بس في الحالات اللي القاعدة بتطلبهم (٢ للمثنى، و٣–١٠ للجمع).</p>
+    <div class="row"><button class="go" id="ad-go">احسب</button></div>
+  </section>
+
+  <section class="card" id="panel-verb" style="display:none">
+    <div class="row">
+      <div><label for="vb-base">الفعل (base form)</label><input id="vb-base" type="text" placeholder="write"></div>
+      <div>
+        <label for="vb-tense">الزمن</label>
+        <select id="vb-tense">
+          <option value="present">المضارع البسيط</option>
+          <option value="continuous">المضارع المستمر</option>
+          <option value="past">الماضي البسيط</option>
+          <option value="perfect">المضارع التام</option>
+          <option value="future">المستقبل</option>
+        </select>
+      </div>
+      <div>
+        <label for="vb-subject">الفاعل</label>
+        <select id="vb-subject">
+          <option value="i">I</option><option value="you">you</option><option value="he">he</option>
+          <option value="she">she</option><option value="it">it</option><option value="we">we</option>
+          <option value="they">they</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">الأفعال الشاذة موجودة في الجدول، والمنتظمة بتتقاس بقواعد الإضافة.</p>
+    <div class="row"><button class="go" id="vb-go">احسب</button></div>
+  </section>
+
+  <section class="card" id="panel-adj" style="display:none">
+    <div class="row">
+      <div>
+        <label for="aj-mode">نوع الحساب</label>
+        <select id="aj-mode">
+          <option value="comp">المقارنة والتفضيل</option>
+          <option value="article">a / an</option>
+        </select>
+      </div>
+      <div><label for="aj-word">الصفة أو الكلمة</label><input id="aj-word" type="text" placeholder="big"></div>
+    </div>
+    <p class="hint">المقارنة: big → bigger / biggest · a/an: hour → an hour</p>
+    <div class="row"><button class="go" id="aj-go">احسب</button></div>
+  </section>
+
+  <section id="out"></section>
+
+  <footer>كل حساب بيتعمل على السيرفر وبيتحفظ في أرشيف عام. مفيش حساب ولا تسجيل دخول. المحتوى تابع لمنهج الوزارة وطريقة المدرسين، ومفيش حلول لامتحانات رسمية.</footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

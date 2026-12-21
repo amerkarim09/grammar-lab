@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حساب محفوظ - Eng. Amer Karim</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><b>Eng. Amer Karim</b><span>معمل القواعد · ثانوية عامة</span></div>
+    </div>
+    <nav><a href="/">المعمل</a><a href="/archive">الأرشيف</a></nav>
+  </div>
+</header>
+<main class="wrap"><section id="out"></section></main>
+<script>
+const id = new URLSearchParams(location.search).get('id') || location.pathname.split('/').pop();
+const out = document.querySelector('#out');
+fetch('/api/p/' + encodeURIComponent(id)).then((r) => r.json()).then((d) => {
+  if (!d.ok) { out.innerHTML = '<div class="card"><div class="err">الحساب مش موجود.</div></div>'; return; }
+  const p = d.problem;
+  const card = document.createElement('section'); card.className = 'card';
+  const h = document.createElement('h1'); h.textContent = p.title || 'حساب محفوظ'; h.style.fontSize = '22px';
+  const law = document.createElement('div'); law.className = 'law'; law.textContent = p.law;
+  const formula = document.createElement('div'); formula.className = 'formula'; formula.textContent = p.formula;
+  const ans = document.createElement('div'); ans.className = 'answer'; ans.textContent = '\u2066' + p.answer + '\u2069';
+  const ol = document.createElement('ol'); ol.className = 'steps';
+  (p.steps || []).forEach((s) => { const li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = `${d.views || 0} مشاهدة · ${new Date(p.created).toLocaleString('ar-EG')}`;
+  card.appendChild(h); if (p.law && p.law !== p.title) card.appendChild(law); card.appendChild(formula); card.appendChild(ans); card.appendChild(ol); card.appendChild(meta);
+  out.appendChild(card);
+});
+</script>
+</body>
+</html>

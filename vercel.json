@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/p/:id", "destination": "/p.html?id=:id" },
+    { "source": "/archive", "destination": "/archive.html" }
+  ]
+}

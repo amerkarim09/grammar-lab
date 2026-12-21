@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أرشيف الحسابات - Eng. Amer Karim</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><b>Eng. Amer Karim</b><span>معمل القواعد · ثانوية عامة</span></div>
+    </div>
+    <nav><a href="/">المعمل</a><a href="/archive">الأرشيف</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>أرشيف الحسابات</h1>
+  <p class="sub">كل حساب اتعمل في المعمل محفوظ هنا بلينك ثابت.</p>
+  <section class="card">
+    <label for="q">ابحث</label>
+    <input id="q" type="text" placeholder="كلمة من العنوان أو اسم القانون">
+  </section>
+  <section id="list" class="card"></section>
+  <div class="row" style="justify-content:center">
+    <button class="ghost" id="prev" type="button">السابق</button>
+    <button class="ghost" id="next" type="button">التالي</button>
+  </div>
+</main>
+<script>
+let page = 1, pages = 1;
+const $ = (s) => document.querySelector(s);
+async function load() {
+  const q = $('#q').value.trim();
+  const d = await (await fetch(`/api/archive?page=${page}&q=${encodeURIComponent(q)}`)).json();
+  const box = $('#list'); box.innerHTML = '';
+  if (!d.ok || !d.items.length) { box.textContent = q ? 'مفيش نتايج.' : 'لسه مفيش حسابات محفوظة. ابدأ من المعمل.'; return; }
+  pages = d.pages;
+  d.items.forEach((it) => {
+    const div = document.createElement('div'); div.className = 'item';
+    const a = document.createElement('a'); a.href = '/p/' + it.id; a.textContent = it.title || 'حساب';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    meta.textContent = `\u2066${it.answer || ''}\u2069 · ${it.views || 0} مشاهدة`;
+    div.appendChild(a); div.appendChild(meta); box.appendChild(div);
+  });
+}
+$('#q').addEventListener('input', () => { page = 1; load(); });
+$('#prev').addEventListener('click', () => { if (page > 1) { page--; load(); } });
+$('#next').addEventListener('click', () => { if (page < pages) { page++; load(); } });
+load();
+</script>
+</body>
+</html>
